@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CSS Анимации Теория - Презентация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 3rem 4rem;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            scrollbar-width: thin;
+        }
+
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .slide::-webkit-scrollbar-track {
+            background: #2d2d44;
+        }
+
+        .slide::-webkit-scrollbar-thumb {
+            background: #6c63ff;
+            border-radius: 10px;
+        }
+
+        .slide-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #fff, #a0a0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #ffd966;
+            border-left: 6px solid #6c63ff;
+            padding-left: 20px;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #ddd;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .title-slide h1 {
+            font-size: 4.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .title-slide .sub {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-top: 1rem;
+        }
+
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+            color: #f0f0f0;
+        }
+
+        ul, .code-block {
+            margin: 1rem 0 1rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background: #0a0a1a;
+            padding: 1rem;
+            border-radius: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            border-left: 4px solid #6c63ff;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .badge {
+            background: #6c63ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-box {
+            background: #6c63ff;
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .star-icon {
+            font-size: 3rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 5px gold);
+        }
+
+        .demo-container {
+            background: rgba(0,0,0,0.3);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        /* Стили для скрытого решения */
+        .solution-hidden {
+            display: none;
+        }
+        
+        .solution-visible {
+            display: block;
+        }
+        
+        .solution-btn {
+            background: linear-gradient(135deg, #6c63ff, #4a42c4);
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .solution-btn:hover {
+            background: #8b84ff;
+            transform: scale(1.02);
+        }
+        
+        .password-input {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 1rem;
+            margin-right: 10px;
+            outline: none;
+        }
+        
+        .password-input:focus {
+            border-color: #6c63ff;
+        }
+        
+        .password-container {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .task-badge {
+            background: #ff8c42;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes colorChange {
+            0% { background: #6c63ff; }
+            50% { background: #ff8c42; }
+            100% { background: #4caf50; }
+        }
+        .animate-color {
+            animation: colorChange 4s linear infinite;
+        }
+
+        @keyframes movePath {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(80px, 0); }
+            50% { transform: translate(80px, 80px); }
+            75% { transform: translate(0, 80px); }
+            100% { transform: translate(0, 0); }
+        }
+        .animate-move {
+            animation: movePath 5s infinite 2s linear;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(108, 99, 255, 0);
+                border-radius: 16px;
+                width: 100px;
+                height: 100px;
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(108, 99, 255, 0.3);
+                border-radius: 50%;
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(108, 99, 255, 0);
+                border-radius: 50%;
+                width: 180px;
+                height: 180px;
+            }
+        }
+        .animate-pulse {
+            animation: pulseGlow 3s 1s infinite;
+        }
+
+        @keyframes fadePulse {
+            0% { opacity: 1; }
+            25% { opacity: 0.6; }
+            50% { opacity: 0.2; }
+            75% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        .animate-opacity {
+            animation: fadePulse 5s infinite;
+        }
+
+        @keyframes rotateSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-rotate {
+            animation: rotateSpin 5s infinite linear;
+        }
+
+        @keyframes backgroundFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-bg {
+            background: linear-gradient(270deg, #6c63ff, #ff8c42, #4caf50);
+            background-size: 200% 200%;
+            animation: backgroundFlow 6s ease infinite;
+        }
+        
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+        
+        @keyframes cubeMoveSolution {
+            0% { transform: translate(0,0); }
+            25% { transform: translate(150px,0); }
+            50% { transform: translate(150px,150px); }
+            75% { transform: translate(0,150px); }
+            100% { transform: translate(0,0); }
+        }
+        
+        @keyframes bgShineSolution {
+            0% { background: #ff6b6b; }
+            50% { background: #4ecdc4; }
+            100% { background: #ff6b6b; }
+        }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        button {
+            background: rgba(108, 99, 255, 0.8);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 60px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        button:hover {
+            background: #8b84ff;
+            transform: scale(1.02);
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(0,0,0,0.6);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+        }
+
+        @media (max-width: 700px) {
+            .slide { padding: 1.5rem; }
+            .slide-content { padding: 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            p, li { font-size: 1rem; }
+            .demo-box { width: 70px; height: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    <div class="slides" id="slidesContainer">
+        <!-- Слайд 1: Титульный -->
+        <div class="slide title-slide">
+            <div class="slide-content">
+                <h1>✨ CSS Анимации. Теория</h1>
+                <div class="sub">Магия @keyframes и плавных переходов</div>
+                <div style="margin-top: 3rem; text-align: center;">
+                    <span class="badge">🎬 Ключевые кадры</span>
+                    <span class="badge">🕹️ Интерактивность</span>
+                    <span class="badge">⚡ Живые интерфейсы</span>
+                </div>
+                <p style="margin-top: 3rem; text-align: center;">← →  или кнопки для навигации</p>
+            </div>
+        </div>
+
+        <!-- Слайд 2: Что такое @keyframes? -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🎯 Что такое @keyframes?</h2>
+                <p><strong>@keyframes</strong> — это правило CSS, которое позволяет создавать покадровую анимацию.</p>
+                <p>✅ С помощью ключевых кадров можно плавно изменять любые CSS-свойства: цвет, размер, положение, прозрачность, поворот и многое другое.</p>
+                <div class="code-block">
+                    @keyframes название {<br>
+                    &nbsp;&nbsp;from { /* начальные стили */ }<br>
+                    &nbsp;&nbsp;to { /* конечные стили */ }<br>
+                    }
+                </div>
+                <div class="demo-container">
+                    <div class="demo-box animate-color">⭐</div>
+                    <p>⭐ Анимация цвета</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 3: Структура ключевых кадров -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📐 Структура @keyframes</h2>
+                <p>Каждый ключевой кадр определяет состояние элемента в определённый момент времени.</p>
+                <div class="code-block">
+                    @keyframes change-bg {<br>
+                    &nbsp;&nbsp;0% { background: blue; }<br>
+                    &nbsp;&nbsp;50% { background: orange; }<br>
+                    &nbsp;&nbsp;100% { background: green; }<br>
+                    }
+                </div>
+                <p>💡 <strong>from</strong> = <strong>0%</strong>, <strong>to</strong> = <strong>100%</strong>. Можно использовать любое количество промежуточных точек (25%, 75% и т.д.).</p>
+            </div>
+        </div>
+
+        <!-- Слайд 4: Основные свойства анимации -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>⚙️ Ключевые свойства анимации</h2>
+                <ul>
+                    <li><code>animation-name</code> — имя анимации (@keyframes)</li>
+                    <li><code>animation-duration</code> — длительность (s, ms)</li>
+                    <li><code>animation-iteration-count</code> — количество повторений (число, infinite)</li>
+                    <li><code>animation-delay</code> — задержка перед стартом</li>
+                    <li><code>animation-timing-function</code> — кривая ускорения (ease, linear, ease-in-out, cubic-bezier)</li>
+                    <li><code>animation</code> — сокращённая запись</li>
+                </ul>
+                <div class="code-block">
+                    animation: move 2s infinite ease-in-out 0.5s;
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 5: animation-timing-function -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📈 Плавность: timing-function</h2>
+                <ul>
+                    <li><strong>linear</strong> — равномерное движение</li>
+                    <li><strong>ease</strong> — медленно, ускорение, замедление</li>
+                    <li><strong>ease-in</strong> — ускорение в начале</li>
+                    <li><strong>ease-out</strong> — замедление в конце</li>
+                    <li><strong>ease-in-out</strong> — медленно в начале и конце</li>
+                    <li><strong>cubic-bezier()</strong> — своя кривая</li>
+                </ul>
+                <div class="demo-container">
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <div class="star-icon">⭐</div>
+                        <div class="star-icon">⭐</div>
+                        <div class="star-icon">⭐</div>
+                    </div>
+                    <p>Разная плавность → разное ощущение движения</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 6: Изменение цвета (пример) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🎨 Пример: изменение цвета</h2>
+                <p>Три ключевых кадра: синий → оранжевый → зелёный</p>
+                <div class="code-block">
+                    @keyframes change-background {<br>
+                    &nbsp;&nbsp;0% { background: blue; }<br>
+                    &nbsp;&nbsp;50% { background: orange; }<br>
+                    &nbsp;&nbsp;100% { background: green; }<br>
+                    }<br>
+                    .box { animation: change-background 4s linear infinite; }
+                </div>
+                <div class="demo-container">
+                    <div class="demo-box animate-color">⭐</div>
+                    <p>⭐ Анимация цвета в действии</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 7: Движение по траектории -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🏃‍♂️ Движение элемента</h2>
+                <p>Анимация перемещения по квадратной траектории с помощью <code>transform: translate()</code>.</p>
+                <div class="code-block">
+                    @keyframes rectangle {<br>
+                    &nbsp;&nbsp;0% { transform: translate(0,0); }<br>
+                    &nbsp;&nbsp;25% { transform: translate(100px,0); }<br>
+                    &nbsp;&nbsp;50% { transform: translate(100px,100px); }<br>
+                    &nbsp;&nbsp;75% { transform: translate(0,100px); }<br>
+                    &nbsp;&nbsp;100% { transform: translate(0,0); }<br>
+                    }
+                </div>
+                <div class="demo-container" style="min-height: 200px;">
+                    <div class="demo-box animate-move" style="position: relative;">⭐</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 8: Размер и свечение (мигание) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>✨ Мигание и изменение размера</h2>
+                <p>Используем <code>box-shadow</code> для эффекта свечения и <code>width/height</code> для увеличения.</p>
+                <div class="code-block">
+                    @keyframes pulse-glow {<br>
+                    &nbsp;&nbsp;0% { box-shadow: 0 0 0 0 rgba(108,99,255,0); }<br>
+                    &nbsp;&nbsp;70% { box-shadow: 0 0 0 20px rgba(108,99,255,0.4); }<br>
+                    &nbsp;&nbsp;100% { width: 180px; height: 180px; }<br>
+                    }
+                </div>
+                <div class="demo-container">
+                    <div class="demo-box animate-pulse" style="margin: 0 auto;">⭐</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 9: Прозрачность (opacity) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🌫️ Плавное исчезновение и появление</h2>
+                <p>Свойство <code>opacity</code> позволяет создавать эффекты затухания.</p>
+                <div class="code-block">
+                    @keyframes fade-pulse {<br>
+                    &nbsp;&nbsp;0% { opacity: 1; }<br>
+                    &nbsp;&nbsp;50% { opacity: 0.2; }<br>
+                    &nbsp;&nbsp;100% { opacity: 1; }<br>
+                    }
+                </div>
+                <div class="demo-container">
+                    <div class="demo-box animate-opacity" style="background: #ff8c42;">⭐</div>
+                    <p>⭐ Звездочка мерцает прозрачностью</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 10: Поворот (transform: rotate) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🔄 Плавный поворот</h2>
+                <p><code>transform: rotate()</code> вращает элемент вокруг центра.</p>
+                <div class="code-block">
+                    @keyframes spin {<br>
+                    &nbsp;&nbsp;0% { transform: rotate(0deg); }<br>
+                    &nbsp;&nbsp;100% { transform: rotate(360deg); }<br>
+                    }
+                </div>
+                <div class="demo-container">
+                    <div class="demo-box animate-rotate" style="background: #9b59b6;">⭐</div>
+                    <p>⭐ Бесконечное вращение</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 11: Анимация фона -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🌈 Анимация фона (градиент)</h2>
+                <p>Перемещение градиента создаёт эффект «переливающейся» заливки.</p>
+                <div class="code-block">
+                    @keyframes bg-flow {<br>
+                    &nbsp;&nbsp;0% { background-position: 0% 50%; }<br>
+                    &nbsp;&nbsp;100% { background-position: 100% 50%; }<br>
+                    }
+                </div>
+                <div class="demo-container">
+                    <div class="demo-box animate-bg" style="background-size: 200% 200%;">⭐</div>
+                    <p>⭐ Живой градиент</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 12: Сокращённая запись animation -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📝 Сокращение: animation</h2>
+                <p>Свойство <code>animation</code> объединяет все параметры в одной строке.</p>
+                <div class="code-block">
+                    /* Порядок: name duration timing-function delay count */<br>
+                    animation: myAnim 2s ease-in 1s infinite;<br><br>
+                    /* Анимация при наведении */<br>
+                    .btn:hover { animation: pulse 0.5s ease; }
+                </div>
+                <p>💡 Несколько анимаций через запятую: <code>animation: move 2s, fade 1s;</code></p>
+            </div>
+        </div>
+
+        <!-- Слайд 13: Задание 1 - движение кнопки (скрытое решение) -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="task-badge">📌 ЗАДАНИЕ 1</span>
+                <h2>🎮 Движение кнопки</h2>
+                <p>Создайте анимацию, которая заставляет кнопку двигаться влево-вправо или подпрыгивать.</p>
+                <div class="demo-container">
+                    <button style="background:#6c63ff; padding: 10px 20px;" id="task1Btn">⭐ Анимированная кнопка</button>
+                </div>
+                
+                <div id="solution1" class="solution-hidden">
+                    <div class="code-block">
+                        @keyframes wobble {<br>
+                        &nbsp;&nbsp;0%, 100% { transform: translateX(0); }<br>
+                        &nbsp;&nbsp;50% { transform: translateX(30px); }<br>
+                        }<br>
+                        button { animation: wobble 0.4s ease infinite; }
+                    </div>
+                    <div class="demo-container">
+                        <button style="background:#6c63ff; padding: 10px 20px; animation: wobble 0.4s ease infinite;">⭐ Решение</button>
+                    </div>
+                </div>
+                
+                <div class="password-container" id="passContainer1">
+                    <input type="password" id="password1" class="password-input" placeholder="Введите пароль">
+                    <button class="solution-btn" onclick="checkPassword('1')">🔓 Показать решение</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 14: Задание 2 - движение кубика (скрытое решение) -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="task-badge">📌 ЗАДАНИЕ 2</span>
+                <h2>🧊 Движение кубика</h2>
+                <p>Реализуйте движение квадрата по прямоугольной траектории, используя <code>transform</code>.</p>
+                <div class="demo-container" style="min-height: 220px;">
+                    <div class="demo-box" style="background: #e84393;" id="task2Demo">⭐</div>
+                </div>
+                
+                <div id="solution2" class="solution-hidden">
+                    <div class="code-block">
+                        @keyframes cubeMove {<br>
+                        &nbsp;&nbsp;0% { transform: translate(0,0); }<br>
+                        &nbsp;&nbsp;25% { transform: translate(150px,0); }<br>
+                        &nbsp;&nbsp;50% { transform: translate(150px,150px); }<br>
+                        &nbsp;&nbsp;75% { transform: translate(0,150px); }<br>
+                        &nbsp;&nbsp;100% { transform: translate(0,0); }<br>
+                        }<br>
+                        .cube { animation: cubeMove 5s infinite; }
+                    </div>
+                    <div class="demo-container" style="min-height: 220px;">
+                        <div class="demo-box" style="background: #e84393; animation: cubeMoveSolution 5s infinite;">⭐ Решение</div>
+                    </div>
+                </div>
+                
+                <div class="password-container" id="passContainer2">
+                    <input type="password" id="password2" class="password-input" placeholder="Введите пароль">
+                    <button class="solution-btn" onclick="checkPassword('2')">🔓 Показать решение</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 15: Задание 3 - анимация фона (скрытое решение) -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="task-badge">📌 ЗАДАНИЕ 3</span>
+                <h2>🎨 Анимация фона</h2>
+                <p>Создайте плавное изменение фона элемента или градиента.</p>
+                <div class="demo-container">
+                    <div class="demo-box" id="task3Demo" style="background: #6c63ff;">⭐</div>
+                </div>
+                
+                <div id="solution3" class="solution-hidden">
+                    <div class="code-block">
+                        @keyframes bgShine {<br>
+                        &nbsp;&nbsp;0% { background: #ff6b6b; }<br>
+                        &nbsp;&nbsp;50% { background: #4ecdc4; }<br>
+                        &nbsp;&nbsp;100% { background: #ff6b6b; }<br>
+                        }<br>
+                        .element { animation: bgShine 3s ease infinite; }
+                    </div>
+                    <div class="demo-container">
+                        <div class="demo-box" style="animation: bgShineSolution 3s ease infinite;">⭐ Решение</div>
+                    </div>
+                </div>
+                
+                <div class="password-container" id="passContainer3">
+                    <input type="password" id="password3" class="password-input" placeholder="Введите пароль">
+                    <button class="solution-btn" onclick="checkPassword('3')">🔓 Показать решение</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 16: Полезные советы -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>💡 Советы по анимациям</h2>
+                <ul>
+                    <li>Для производительности используйте <code>transform</code> и <code>opacity</code> (они не вызывают перерисовку layout).</li>
+                    <li>Не злоупотребляйте анимацией — она должна улучшать UX.</li>
+                    <li><code>animation-fill-mode: forwards</code> сохраняет конечное состояние.</li>
+                    <li>Используйте <code>will-change</code> для сложных анимаций.</li>
+                    <li>Проверяйте анимацию на разных устройствах.</li>
+                </ul>
+                <div class="demo-container">
+                    <div class="star-icon">✨</div>
+                    <p>Плавные анимации делают сайт живым!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 17: Комбинирование анимаций -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🔀 Комбинируем анимации</h2>
+                <p>Одному элементу можно задать несколько анимаций.</p>
+                <div class="code-block">
+                    .star {<br>
+                    &nbsp;&nbsp;animation: rotate 4s infinite, pulse 2s infinite, move 3s alternate;<br>
+                    }
+                </div>
+                <div class="demo-container">
+                    <div class="star-icon" style="font-size: 4rem; animation: rotateSpin 3s infinite, fadePulse 2s infinite;">⭐</div>
+                </div>
+                <p>⭐ Вращение + мерцание = отличный эффект</p>
+            </div>
+        </div>
+
+        <!-- Слайд 18: animation-play-state -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>⏯️ Управление анимацией</h2>
+                <p>Свойство <code>animation-play-state</code> позволяет ставить анимацию на паузу.</p>
+                <div class="code-block">
+                    .element { animation: spin 5s infinite; }<br>
+                    .element:hover { animation-play-state: paused; }
+                </div>
+                <div class="demo-container">
+                    <div class="demo-box animate-rotate" style="background: #1abc9c;" id="pauseDemo">⭐</div>
+                    <button onclick="pauseAnimation()" style="margin-top: 10px; padding: 5px 15px;">⏸️ Пауза</button>
+                    <button onclick="resumeAnimation()" style="margin-top: 10px; padding: 5px 15px;">▶️ Пуск</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 19: Пример с бесконечным движением -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>♾️ Бесконечные возможности</h2>
+                <p>Используйте <code>infinite</code> для цикличной анимации.</p>
+                <div class="code-block">
+                    animation: move 2s linear infinite alternate;
+                </div>
+                <p><code>alternate</code> — анимация проигрывается вперёд, затем назад.</p>
+                <div class="demo-container">
+                    <div class="demo-box" style="animation: movePath 1s infinite alternate;">⭐</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 20: Итоги -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🏁 Итоги</h2>
+                <ul>
+                    <li>✔️ <strong>@keyframes</strong> — основа любой CSS-анимации</li>
+                    <li>✔️ Управляйте временем, повторением, плавностью</li>
+                    <li>✔️ Анимируйте цвет, движение, поворот, прозрачность, тени</li>
+                    <li>✔️ Совмещайте анимации для сложных эффектов</li>
+                    <li>✔️ Помните о производительности (transform, opacity)</li>
+                </ul>
+                <div class="demo-container">
+                    <div class="star-icon">🎯</div>
+                    <p>Творите анимации без JavaScript!</p>
+                </div>
+                <div class="code-block">
+                    /* Простая анимация для вдохновения */<br>
+                    @keyframes bounce {<br>
+                    &nbsp;&nbsp;0%,100%{ transform: translateY(0); }<br>
+                    &nbsp;&nbsp;50%{ transform: translateY(-30px); }<br>
+                    }<br>
+                    .star { animation: bounce 0.6s ease infinite; }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Навигация -->
+    <div class="nav-controls">
+        <button id="prevBtn">◀ Назад</button>
+        <button id="nextBtn">Вперед ▶</button>
+    </div>
+    <div class="slide-number" id="slideCounter">Слайд 1 / 20</div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const slidesContainer = document.getElementById('slidesContainer');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    function updateSlide() {
+        const offset = -currentIndex * 100;
+        slidesContainer.style.transform = `translateX(${offset}%)`;
+        document.getElementById('slideCounter').innerText = `Слайд ${currentIndex+1} / ${totalSlides}`;
+    }
+
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            currentIndex++;
+            updateSlide();
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateSlide();
+        }
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Функции для паузы на слайде 18
+    const pauseDemo = document.getElementById('pauseDemo');
+    window.pauseAnimation = function() {
+        if(pauseDemo) pauseDemo.style.animationPlayState = 'paused';
+    }
+    window.resumeAnimation = function() {
+        if(pauseDemo) pauseDemo.style.animationPlayState = 'running';
+    }
+    
+    // Функция проверки пароля для заданий
+    window.checkPassword = function(taskId) {
+        const passwordInput = document.getElementById(`password${taskId}`);
+        const solutionDiv = document.getElementById(`solution${taskId}`);
+        const passContainer = document.getElementById(`passContainer${taskId}`);
+        
+        if (passwordInput.value === '123') {
+            solutionDiv.classList.remove('solution-hidden');
+            solutionDiv.classList.add('solution-visible');
+            passContainer.style.display = 'none';
+        } else {
+            alert('Неверный пароль! Попробуйте ещё раз.');
+            passwordInput.value = '';
+        }
+    }
+    
+    // Анимация для демо-кнопки задания 1 (без решения)
+    const task1Btn = document.getElementById('task1Btn');
+    if(task1Btn) {
+        task1Btn.style.transition = 'all 0.3s ease';
+    }
+    
+    updateSlide();
+</script>
+</body>
+</html>
